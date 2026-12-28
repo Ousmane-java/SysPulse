@@ -123,3 +123,18 @@ MIT – libre d’usage, de modification et de diffusion.
 👤 Auteur
 Développé par Ousmane Drame | www.ousmanedrame.com 
 Étudiant en Ingénierie Systèmes & Réseaux | Passionné d’IA, DevOps & cybersécurité
+
+
+## Lancer avec Docker
+
+Prérequis : Docker avec l'extension `compose`.
+
+```bash
+cp .env.example .env   # puis renseigner POSTGRES_PASSWORD et GNEWS_API_KEY
+docker compose up -d --build
+docker compose run --rm scraper   # collecte des articles (clé GNews requise)
+```
+
+- Interface : http://localhost:3000
+- API : http://localhost:8000
+- Arrêt : `docker compose down` (ajouter `-v` pour effacer aussi la base)
