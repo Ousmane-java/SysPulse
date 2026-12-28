@@ -13,7 +13,7 @@ export default function ArticleDetailPage() {
   useEffect(() => {
     const fetchArticle = async () => {
       try {
-        const res = await fetch(`http://127.0.0.1:8000/articles/${id}`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/articles/${id}`);
         const data = await res.json();
         setArticle(data);
       } catch (error) {
