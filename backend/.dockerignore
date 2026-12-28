@@ -12,3 +12,4 @@ Dockerfile
 tests
 requirements-dev.txt
 .pytest_cache
+pytest.ini
