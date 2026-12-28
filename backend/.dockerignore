@@ -9,3 +9,6 @@ logs
 .env
 .env.*
 Dockerfile
+tests
+requirements-dev.txt
+.pytest_cache
