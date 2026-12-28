@@ -1,5 +1,19 @@
-backend/venv/
-venv/
+# Dépendances
 node_modules/
+venv/
+backend/venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Données et journaux locaux
+*.db
+*.sqlite3
+logs/
+*.log
+
+# Secrets
 .env
-.env
+.env.*
+!.env.example

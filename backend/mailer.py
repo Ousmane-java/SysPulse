@@ -1,3 +1,4 @@
+import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -6,7 +7,7 @@ def send_email(subject: str, body_html: str, to_email: str):
     from_email = "reporter@tondomaine.com"
     smtp_server = "smtp.gmail.com"
     smtp_port = 587
-    password = "TON_MDP"
+    password = os.getenv("SMTP_PASSWORD")
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
