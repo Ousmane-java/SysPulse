@@ -5,3 +5,5 @@ python-dotenv
 openai
 newspaper3k
 lxml[html_clean]
+requests
+psycopg[binary]
