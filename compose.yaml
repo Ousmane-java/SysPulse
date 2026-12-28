@@ -1,0 +1,51 @@
+x-database-url: &database-url postgresql+psycopg://syspulse:${POSTGRES_PASSWORD:?à définir dans .env}@db:5432/syspulse
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: syspulse
+      POSTGRES_DB: syspulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syspulse -d syspulse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: *database-url
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Collecte des articles, à la demande : docker compose run --rm scraper
+  scraper:
+    build: ./backend
+    command: ["sh", "-c", "python init_db.py && python smart_scraper.py"]
+    environment:
+      DATABASE_URL: *database-url
+      GNEWS_API_KEY: ${GNEWS_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["tools"]
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -6,15 +6,25 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
+type Article = {
+  title: string;
+  summary: string;
+  content?: string;
+  url: string;
+  category: string;
+  published_at: string;
+};
+
 export default function ArticleDetailPage() {
   const { id } = useParams();
-  const [article, setArticle] = useState<any>(null);
+  const [article, setArticle] = useState<Article | null>(null);
 
   useEffect(() => {
     const fetchArticle = async () => {
       try {
-        const res = await fetch(`http://127.0.0.1:8000/articles/${id}`);
-        const data = await res.json();
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/articles/${id}`);
+        if (!res.ok) return;
+        const data: Article = await res.json();
         setArticle(data);
       } catch (error) {
         console.error('Erreur de chargement de l\'article', error);
@@ -45,7 +55,7 @@ export default function ArticleDetailPage() {
         rel="noopener noreferrer"
         className="block mt-8 text-blue-600 dark:text-yellow-400 hover:underline"
       >
-        Lire l'article original ↗
+        Lire l&apos;article original ↗
       </a>
     </div>
   );
